@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti - Feliz navidad</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente divertida */
+            background-color: #f0e6fa; /* Fondo morado claro */
+            color: #4b0082; /* Texto morado oscuro */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            position: relative; /* Para los gatitos animados */
+            overflow: hidden; /* Para que los gatitos no se salgan */
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            border: 3px solid #8a2be2; /* Borde morado */
+        }
+        h1 {
+            color: #8a2be2; /* Título morado vibrante */
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        button {
+            background-color: #9932cc; /* Morado medio */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        button:hover {
+            background-color: #8a2be2; /* Morado más oscuro al pasar el ratón */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        .message-content {
+            display: none; /* Oculto inicialmente */
+            margin-top: 30px;
+            border-top: 2px dashed #d8bfd8; /* Línea divisoria */
+            padding-top: 20px;
+        }
+        .kitty-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 10px;
+            border: 3px solid #dda0dd; /* Borde rosa claro */
+            animation: bounce 2s infinite ease-in-out; /* Animación de rebote */
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Gatitos flotantes aleatorios */
+        .floating-kitty {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.7;
+            animation: float 10s infinite ease-in-out;
+            pointer-events: none; /* Para que no interfieran con el click */
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(20px) rotate(5deg); }
+            50% { transform: translateY(0) translateX(0) rotate(0deg); }
+            75% { transform: translateY(20px) translateX(-20px) rotate(-5deg); }
+        }
+        .floating-kitty:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-kitty:nth-child(2) { top: 25%; right: 10%; animation-delay: 2s; }
+        .floating-kitty:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 4s; }
+        .floating-kitty:nth-child(4) { top: 40%; left: 30%; animation-delay: 6s; }
+        .floating-kitty:nth-child(5) { bottom: 10%; right: 5%; animation-delay: 8s; }
+    </style>
+</head>
+<body>
+
+    <img src="imagenes/peonia.jpg" alt="Gatito flotante" class="floating-kitty">
+    <img src="imagenes/peonia2.avif" alt="Gatito flotante" class="floating-kitty">
+    <img src="imagenes/snoopy.jpeg" alt="Gatito flotante" class="floating-kitty">
+    <img src="imagenes/alcatraces.jpg" alt="Gatito flotante" class="floating-kitty">
+    <img src="imagenes/lirio.jpg" alt="Gatito flotante" class="floating-kitty">
+
+
+    <div class="container">
+        <h1>¡Feliz navidad Astrid!</h1>
+        <p>Una pequeña sorpresa especial para ti, una chica especial en este día tan significativo.</p>
+
+        <button id="surpriseButton">Dale Click</button>
+
+        <div id="messageContent" class="message-content">
+            <h2>Para ti</h2>
+            <p>En este 24 de diciembre, quiero enviarte un regalo de manera virtual para intentar darte alegría, cariño y los mejores deseos.</p>
+            <p>Que cada momento esté lleno de color y ternura en tu vida.</p>
+            <p>¡Eres una persona increíble, super fabulosa y como siempre digo, mereces toda la felicidad del mundo!</p>
+            <p>Te quiero mucho Astrid, ya sea como una bonita amistad o una cursilería que me surgió de la nada</p>
+            <p>Con mucho afecto, Roberto ❤️.</p>
+
+            <div class="kitties">
+                <img src="imagenes/kirby.jpg" alt="Gatito 1" class="kitty-image">
+                <img src="imagenes/kirby2.jpg" alt="Gatito 2" class="kitty-image">
+                <img src="imagenes/mismagius.webp" alt="Gatito 3" class="kitty-image">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('surpriseButton').addEventListener('click', function() {
+            var audio = document.getElementById('florMoradaAudio');
+            var message = document.getElementById('messageContent');
+
+            // Muestra el mensaje
+            message.style.display = 'block';
+
+            // Intenta reproducir el audio
+            audio.play().then(() => {
+                console.log("Audio de 'Flor Morada' reproduciéndose.");
+            }).catch(error => {
+                console.log("Error al intentar reproducir el audio:", error);
+                alert("Para escuchar la música, por favor interactúa con la página o activa la reproducción automática en tu navegador.");
+            });
+
+            // Oculta el botón después de hacer click
+            this.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
